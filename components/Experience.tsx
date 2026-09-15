@@ -1,0 +1,37 @@
+"use client";
+
+import { useApp } from "@/lib/app-context";
+import { dict } from "@/lib/content";
+import SectionLabel from "./SectionLabel";
+import ScanReveal from "./ScanReveal";
+
+export default function Experience() {
+  const { lang } = useApp();
+  const t = dict[lang].experience;
+  return (
+    <section id="experience" className="max-w-4xl mx-auto px-6 py-20 border-t border-border">
+      <ScanReveal color="cyan">
+        <SectionLabel>{t.label}</SectionLabel>
+        <div className="space-y-10">
+          {t.jobs.map((job) => (
+            <div key={job.org} className="border-l border-border pl-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="text-ink font-semibold">{job.role}</h3>
+                <span className="font-mono text-xs text-muted">{job.date}</span>
+              </div>
+              <p className="text-amber text-sm mt-0.5">{job.org}</p>
+              <ul className="mt-3 space-y-1.5 text-muted text-sm leading-relaxed">
+                {job.points.map((p, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="text-amber font-mono shrink-0">--</span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </ScanReveal>
+    </section>
+  );
+}

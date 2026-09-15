@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Moon, Sun, Download } from "lucide-react";
+import { useApp } from "@/lib/app-context";
+import { dict } from "@/lib/content";
+
+const SECTION_IDS = ["about", "experience", "projects", "skills", "contact"];
+
+export default function Nav() {
+  const { theme, toggleTheme, lang, toggleLang } = useApp();
+  const t = dict[lang];
+  const [active, setActive] = useState<string>("");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    );
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const links = [
+    { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#skills", label: t.nav.skills },
+    { href: "#contact", label: t.nav.contact },
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-bg/85 backdrop-blur">
+      <nav className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
+        <a href="#top" className="text-ink shrink-0">
+          imane<span className="text-amber">.zouine</span>
+        </a>
+        <ul className="hidden md:flex gap-6 text-muted">
+          {links.map((l) => {
+            const isActive = active === l.href.slice(1);
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  data-active={isActive}
+                  className={`link-glow transition-colors ${
+                    isActive ? "text-amber" : "hover:text-amber"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex items-center gap-3">
+          <a
+            href="/CV_ZOUINE_Imane.pdf"
+            download
+            className="link-glow hidden sm:flex items-center gap-1.5 text-muted hover:text-amber transition-colors"
+            aria-label={t.nav.cv}
+          >
+            <Download size={14} />
+            <span>{t.nav.cv}</span>
+          </a>
+          <button
+            onClick={toggleLang}
+            className="btn-glow border border-border px-2 py-1 text-xs text-muted hover:text-amber hover:border-amber transition-colors"
+            aria-label="toggle language"
+          >
+            {lang === "en" ? "FR" : "EN"}
+          </button>
+          <button
+            onClick={toggleTheme}
+            className="link-glow text-muted hover:text-amber transition-colors"
+            aria-label="toggle theme"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+}
