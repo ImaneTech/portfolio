@@ -5,6 +5,7 @@ import { dict } from "@/lib/content";
 import SectionLabel from "./SectionLabel";
 import ScanReveal from "./ScanReveal";
 import HudCorners from "./HudCorners";
+import { getTechIcon } from "@/lib/tech-icons";
 
 export default function Projects() {
   const { lang } = useApp();
@@ -24,11 +25,18 @@ export default function Projects() {
               <p className="font-mono text-xs text-amber mt-1">{p.tag}</p>
               <p className="text-muted text-sm leading-relaxed mt-3 flex-1">{p.desc}</p>
               <div className="flex flex-wrap gap-2 mt-4">
-                {p.stack.map((s) => (
-                  <span key={s} className="font-mono text-[11px] text-ink/80 border border-border px-2 py-0.5">
-                    {s}
-                  </span>
-                ))}
+                {p.stack.map((s) => {
+                  const Icon = getTechIcon(s);
+                  return (
+                    <span
+                      key={s}
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink/80 border border-border px-2 py-0.5"
+                    >
+                      {Icon && <Icon className="w-3 h-3 text-muted shrink-0" aria-hidden="true" />}
+                      {s}
+                    </span>
+                  );
+                })}
               </div>
               {p.link && (
                 <a
