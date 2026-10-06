@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon, Sun, Download } from "lucide-react";
+import { Moon, Sun, Download, Menu, X } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 
@@ -11,6 +11,7 @@ export default function Nav() {
   const { theme, toggleTheme, lang, toggleLang } = useApp();
   const t = dict[lang];
   const [active, setActive] = useState<string>("");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,12 +37,18 @@ export default function Nav() {
     { href: "#contact", label: t.nav.contact },
   ];
 
+  const handleLinkClick = () => {
+    setMobileOpen(false);
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-bg/85 backdrop-blur">
       <nav className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
         <a href="#top" className="text-ink shrink-0">
           imane<span className="text-amber">.zouine</span>
         </a>
+        
+        {/* Desktop nav */}
         <ul className="hidden md:flex gap-6 text-muted">
           {links.map((l) => {
             const isActive = active === l.href.slice(1);
@@ -60,6 +67,7 @@ export default function Nav() {
             );
           })}
         </ul>
+
         <div className="flex items-center gap-3">
           <a
             href="/CV_ZOUINE_Imane.pdf"
@@ -84,8 +92,54 @@ export default function Nav() {
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
+          
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden link-glow text-muted hover:text-amber transition-colors"
+            aria-label={mobileOpen ? "close menu" : "open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-border bg-bg/95 backdrop-blur">
+          <ul className="flex flex-col px-6 py-4 gap-4 text-muted">
+            {links.map((l) => {
+              const isActive = active === l.href.slice(1);
+              return (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    onClick={handleLinkClick}
+                    data-active={isActive}
+                    className={`link-glow transition-colors block ${
+                      isActive ? "text-amber" : "hover:text-amber"
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              );
+            })}
+            <li>
+              <a
+                href="/CV_ZOUINE_Imane.pdf"
+                download
+                onClick={handleLinkClick}
+                className="link-glow flex items-center gap-1.5 text-muted hover:text-amber transition-colors"
+              >
+                <Download size={14} />
+                <span>{t.nav.cv}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
