@@ -22,6 +22,34 @@ export const metadata: Metadata = {
   title: "Imane Zouine — Cybersecurity Engineering Student",
   description:
     "Portfolio of Imane Zouine, cybersecurity engineering student at ENSAJ — web security, penetration testing, secure development.",
+  icons: {
+    icon: "/favicon.svg",
+  },
+  metadataBase: new URL("https://imane.zouine.me"),
+  openGraph: {
+    title: "Imane Zouine — Cybersecurity Engineering Student",
+    description:
+      "Portfolio of Imane Zouine, cybersecurity engineering student at ENSAJ — web security, penetration testing, secure development.",
+    url: "https://imane.zouine.me",
+    siteName: "Imane Zouine Portfolio",
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "Imane Zouine Portfolio",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Imane Zouine — Cybersecurity Engineering Student",
+    description:
+      "Portfolio of Imane Zouine, cybersecurity engineering student at ENSAJ — web security, penetration testing, secure development.",
+    images: ["/og-image.svg"],
+  },
 };
 
 // Runs before paint to avoid a flash of the wrong theme
