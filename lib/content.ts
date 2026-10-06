@@ -1,6 +1,6 @@
 export const dict = {
   en: {
-    nav: { about: "about", experience: "experience", projects: "projects", skills: "skills", contact: "contact", cv: "resume" },
+    nav: { about: "about", experience: "experience", education: "education", projects: "projects", skills: "skills", contact: "contact", cv: "resume" },
     hero: {
       boot: [
         "> identify",
@@ -41,6 +41,18 @@ export const dict = {
             "Built dynamic interfaces with Next.js and secure back-end APIs with NestJS for a POS SaaS platform.",
             "Integrated order, user, and inventory management modules in an agile team.",
           ],
+        },
+      ],
+    },
+    education: {
+      label: "foundation // education",
+      items: [
+        {
+          degree: "Engineering Cycle in Cybersecurity and Digital Trust",
+          school: "ENSAJ (École Nationale des Sciences Appliquées d'El Jadida)",
+          university: "Université Chouaib Doukkali",
+          year: "3rd year",
+          date: "2024 — 2027",
         },
       ],
     },
@@ -119,7 +131,7 @@ export const dict = {
     footer: "built by Imane Zouine",
   },
   fr: {
-    nav: { about: "profil", experience: "expérience", projects: "projets", skills: "compétences", contact: "contact", cv: "cv" },
+    nav: { about: "profil", experience: "expérience", education: "formation", projects: "projets", skills: "compétences", contact: "contact", cv: "cv" },
     hero: {
       boot: [
         "> identifier",
@@ -160,6 +172,18 @@ export const dict = {
             "Interfaces dynamiques avec Next.js et API back-end sécurisées avec NestJS pour une plateforme SaaS de point de vente.",
             "Intégration de modules de gestion des commandes, utilisateurs et inventaire en équipe agile.",
           ],
+        },
+      ],
+    },
+    education: {
+      label: "fondation // formation",
+      items: [
+        {
+          degree: "Cycle d'ingénieur en Cybersécurité et Confiance Numérique",
+          school: "ENSAJ (École Nationale des Sciences Appliquées d'El Jadida)",
+          university: "Université Chouaib Doukkali",
+          year: "3ème année",
+          date: "2024 — 2027",
         },
       ],
     },
