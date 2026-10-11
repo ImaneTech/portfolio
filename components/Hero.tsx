@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 import HudCorners from "./HudCorners";
@@ -11,13 +12,54 @@ export default function Hero() {
   const { lang } = useApp();
   const t = dict[lang].hero;
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if ("ontouchstart" in window) return;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let rafId: number;
+    let running = true;
+
+    function loop() {
+      if (!running) return;
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (target.y - current.y) * 0.08;
+      setOffset({ x: current.x, y: current.y });
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function onMouseMove(e: MouseEvent) {
+      const rect = section!.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      target.x = Math.max(-12, Math.min(12, ((e.clientX - cx) / (rect.width / 2)) * 12));
+      target.y = Math.max(-12, Math.min(12, ((e.clientY - cy) / (rect.height / 2)) * 12));
+    }
+
+    section.addEventListener("mousemove", onMouseMove);
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+      section.removeEventListener("mousemove", onMouseMove);
+    };
+  }, []);
+
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section ref={sectionRef} id="top" className="relative overflow-hidden">
       {/* orbit rings — an instrument dial, not just decoration */}
       <svg
         aria-hidden="true"
         viewBox="0 0 400 400"
         className="pointer-events-none absolute -right-32 -top-28 w-[520px] h-[520px] opacity-[0.55] hidden sm:block"
+        style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
       >
         <g
           className="motion-safe:animate-orbit-slow"

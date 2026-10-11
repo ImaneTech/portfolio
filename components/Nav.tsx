@@ -54,15 +54,21 @@ export default function Nav() {
           {links.map((l) => {
             const isActive = active === l.href.slice(1);
             return (
-              <li key={l.href}>
+              <li key={l.href} className="relative">
                 <a
                   href={l.href}
                   data-active={isActive}
-                  className={`link-glow transition-colors ${
+                  className={`relative link-glow transition-colors ${
                     isActive ? "text-amber" : "hover:text-amber"
                   }`}
                 >
                   {l.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-0.5 left-0 right-0 h-[2px] bg-amber transition-opacity duration-200 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
                 </a>
               </li>
             );

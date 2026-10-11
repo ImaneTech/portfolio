@@ -1,5 +1,7 @@
 "use client";
 
+import React from "react";
+import { motion } from "framer-motion";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 import SectionLabel from "./SectionLabel";
@@ -16,7 +18,30 @@ export default function Skills() {
           {t.groups.map((g) => (
             <div key={g.label} className="grid sm:grid-cols-[180px_1fr] gap-x-6 gap-y-1">
               <p className="font-mono text-xs text-muted pt-0.5">{g.label}</p>
-              <p className="text-ink/90 text-sm leading-relaxed">{g.items.join("  ·  ")}</p>
+              <motion.p
+                className="text-ink/90 text-sm leading-relaxed"
+                variants={{ visible: { transition: { staggerChildren: 0.04 } } }}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+              >
+                {g.items.map((item, idx) => (
+                  <React.Fragment key={item}>
+                    <motion.span
+                      variants={{
+                        hidden: { opacity: 0, x: -4 },
+                        visible: { opacity: 1, x: 0 },
+                      }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                    >
+                      {item}
+                    </motion.span>
+                    {idx < g.items.length - 1 && (
+                      <span className="text-muted select-none">{"  ·  "}</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </motion.p>
             </div>
           ))}
         </div>

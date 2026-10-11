@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 import SectionLabel from "./SectionLabel";
@@ -14,7 +15,16 @@ export default function Experience() {
         <SectionLabel>{t.label}</SectionLabel>
         <div className="space-y-10">
           {t.jobs.map((job) => (
-            <div key={job.org} className="border-l border-border pl-6">
+            <div key={job.org} className="relative pl-6">
+              <motion.span
+                aria-hidden="true"
+                className="absolute left-0 top-0 bottom-0 w-px bg-[rgb(var(--border))]"
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                style={{ originY: 0 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.3 }}
+              />
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-ink font-semibold">{job.role}</h3>
                 <span className="font-mono text-xs text-muted">{job.date}</span>
