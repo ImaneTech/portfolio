@@ -12,3 +12,7 @@ tsconfig.tsbuildinfo
 # Kiro agent task files
 .agents/
 scripts/
+
+# Wrangler runtime artifacts (NOT wrangler.jsonc)
+.wrangler/
+.dev.vars

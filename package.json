@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "next dev",
@@ -27,9 +27,12 @@
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.39",
     "tailwindcss": "^3.4.4",
-    "typescript": "^5.5.3"
+    "typescript": "^5.5.3",
+    "wrangler": "^4.149.0"
   },
   "allowScripts": {
-    "canvas@3.2.3": true
+    "canvas@3.2.3": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261006.1": true
   }
 }
