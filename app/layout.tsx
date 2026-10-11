@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Imane Zouine Portfolio",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Imane Zouine Portfolio",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: "Imane Zouine — Cybersecurity Engineering Student",
     description:
       "Portfolio of Imane Zouine, cybersecurity engineering student at ENSAJ — web security, penetration testing, secure development.",
-    images: ["/og-image.svg"],
+    images: ["/og.png"],
   },
 };
 
