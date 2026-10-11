@@ -5,3 +5,10 @@ out
 .DS_Store
 *.pem
 npm-debug.log*
+
+# Build artifacts
+tsconfig.tsbuildinfo
+
+# Kiro agent task files
+.agents/
+scripts/
