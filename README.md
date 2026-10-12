@@ -20,9 +20,12 @@ Open http://localhost:3000.
 
 ## Deploy
 
-Push this to a GitHub repo, then import it on [vercel.com](https://vercel.com) —
-zero config needed, Vercel detects Next.js automatically. Every push to
-`main` redeploys.
+Push this to a GitHub repo, then connect it to Cloudflare Pages with:
+- Build command: `npm run build`
+- Build output directory: `out`
+- Environment variable: `NODE_VERSION=22`
+
+Every push to `main` redeploys automatically.
 
 ## Structure
 
