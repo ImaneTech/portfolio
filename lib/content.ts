@@ -98,14 +98,6 @@ export const dict = {
           link: null,
         },
         {
-          title: "Small Business AI Assistant",
-          tag: "hackathon · RLC Hacks 2026",
-          date: "2026",
-          desc: "Solo build for the Small Business AI track: an AI-driven analytics web app for Moroccan retail shop owners, built on Laravel with role-based permissions.",
-          stack: ["Laravel", "Spatie Permission", "AI"],
-          link: null,
-        },
-        {
           title: "Intrusion Detection System",
           tag: "security · ML",
           date: "Feb — May 2026",
@@ -170,7 +162,6 @@ export const dict = {
         { name: "Cybersecurity Fundamentals", org: "IBM SkillsBuild", date: "Feb 2026", image: "/badges/badge-cybersecurity-ibm.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "Introduction to Cybersecurity", org: "Cisco Networking Academy", date: "Jul 2024", image: "/badges/badge-cisco-intro-cyber.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "Ethical Hacker", org: "Cisco Networking Academy", date: "Sep 2026", image: "/badges/badge-cisco-ethical-hacker.png", url: "https://www.credly.com/users/imane-zouine" },
-        { name: "ISC2 Candidate", org: "ISC2", date: "Expires Jan 2027", image: "/badges/badge-isc2-candidate.png", url: "https://www.credly.com/users/imane-zouine" },
       ],
     },
     contact: {
@@ -282,14 +273,6 @@ export const dict = {
           link: null,
         },
         {
-          title: "Assistant IA pour petits commerces",
-          tag: "hackathon · RLC Hacks 2026",
-          date: "2026",
-          desc: "Projet solo pour le track Small Business AI : une application web d'analytique pilotée par IA pour les commerçants marocains, construite sur Laravel avec gestion des permissions par rôles.",
-          stack: ["Laravel", "Spatie Permission", "IA"],
-          link: null,
-        },
-        {
           title: "Système de détection d'intrusion",
           tag: "sécurité · ML",
           date: "Fév — Mai 2026",
@@ -352,9 +335,8 @@ export const dict = {
         { name: "AWS Academy Graduate — Engineering Operations Technicians", org: "Amazon Web Services", date: "Sep 2026", image: "/badges/badge-aws-eng-ops.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "AWS Academy Graduate — Microservices and CI/CD Pipeline", org: "Amazon Web Services", date: "Avr 2026", image: "/badges/badge-aws-microservices.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "Cybersecurity Fundamentals", org: "IBM SkillsBuild", date: "Fév 2026", image: "/badges/badge-cybersecurity-ibm.png", url: "https://www.credly.com/users/imane-zouine" },
-        { name: "Introduction to Cybersecurity", org: "Cisco Networking Academy", date: "Juil 2024", image: "/badges/badge-cisco-intro-cyber.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "Introduction à la Cybersécurité", org: "Cisco Networking Academy", date: "Juil 2024", image: "/badges/badge-cisco-intro-cyber.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "Ethical Hacker", org: "Cisco Networking Academy", date: "Sep 2026", image: "/badges/badge-cisco-ethical-hacker.png", url: "https://www.credly.com/users/imane-zouine" },
-        { name: "ISC2 Candidate", org: "ISC2", date: "Expire Jan 2027", image: "/badges/badge-isc2-candidate.png", url: "https://www.credly.com/users/imane-zouine" },
       ],
     },
     contact: {
