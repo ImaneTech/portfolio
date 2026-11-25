@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { X, ExternalLink, ZoomIn } from "lucide-react";
+import { X, ExternalLink, ZoomIn, Award } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 import SectionLabel from "./SectionLabel";
@@ -114,6 +114,32 @@ export default function Certifications() {
               );
             })}
           </div>
+        </div>
+
+        {/* Credly Verified Digital Badges Link / Banner */}
+        <div className="max-w-4xl mx-auto mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="p-2 rounded bg-cyan/10 text-cyan border border-cyan/30">
+              <Award size={18} />
+            </span>
+            <div className="text-left">
+              <p className="font-mono text-sm font-medium text-ink">
+                Credly Digital Badges & Credentials
+              </p>
+              <p className="font-mono text-xs text-muted">
+                {t.credlyText}
+              </p>
+            </div>
+          </div>
+          <a
+            href={t.credlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 font-mono text-xs text-cyan border border-cyan/40 hover:border-cyan bg-cyan/5 hover:bg-cyan/15 rounded transition-all duration-200 shrink-0 w-fit"
+          >
+            <span>{lang === "fr" ? "Consulter sur Credly" : "View on Credly"}</span>
+            <ExternalLink size={13} />
+          </a>
         </div>
       </ScanReveal>
 

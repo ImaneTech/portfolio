@@ -8,6 +8,9 @@ import {
   SiArgo,
   SiLatex,
   SiOwasp,
+  SiMongodb,
+  SiApachespark,
+  SiStreamlit,
 } from "react-icons/si";
 import { Cloud, ShieldCheck, Lock, BrainCircuit, FileSearch, ShieldAlert } from "lucide-react";
 
@@ -34,6 +37,9 @@ const TECH_ICONS: Record<string, IconComponent> = {
   ML: BrainCircuit,
   "Log analysis": FileSearch,
   "Analyse de logs": FileSearch,
+  MongoDB: SiMongodb,
+  "Apache Spark": SiApachespark,
+  Streamlit: SiStreamlit,
 };
 
 export function getTechIcon(name: string): IconComponent | null {

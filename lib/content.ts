@@ -60,6 +60,14 @@ export const dict = {
       label: "payload // projects",
       items: [
         {
+          title: "Messagerie MongoDB et Spark",
+          tag: "distributed systems · data",
+          date: "2026",
+          desc: "Distributed messaging application deployed across 3 Ubuntu VMs with MongoDB Replica Set (rs0, automated failover), Apache Spark cluster, and Streamlit analytics dashboard.",
+          stack: ["MongoDB", "Apache Spark", "Docker", "Streamlit", "Python"],
+          link: "https://github.com/ImaneTech/messagerie-mongodb-spark",
+        },
+        {
           title: "SBI Audit",
           tag: "web · security",
           date: "2026",
@@ -134,6 +142,8 @@ export const dict = {
         { name: "Working with Computers and Devices — LinkedIn Learning", date: "Jul 2024", org: "LI", image: "/certs/computers-devices-linkedin.png", pdf: "/certs/computers-devices-linkedin.pdf" },
         { name: "Introduction to Cybersecurity — Cisco Networking Academy", date: "Jul 2024", org: "CISCO", image: "/certs/cybersecurity-cisco.png", pdf: "/certs/cybersecurity-cisco.pdf" },
       ],
+      credlyText: "View all verified digital badges on Credly",
+      credlyUrl: "https://www.credly.com/users/imane-zouine",
     },
     contact: {
       label: "uplink // contact",
@@ -205,6 +215,14 @@ export const dict = {
     projects: {
       label: "charge utile // projets",
       items: [
+        {
+          title: "Messagerie MongoDB et Spark",
+          tag: "systèmes distribués · data",
+          date: "2026",
+          desc: "Application de messagerie distribuée déployée sur 3 VM Ubuntu avec Replica Set MongoDB (rs0, tolérance aux pannes), cluster Apache Spark et tableau de bord décisionnel Streamlit.",
+          stack: ["MongoDB", "Apache Spark", "Docker", "Streamlit", "Python"],
+          link: "https://github.com/ImaneTech/messagerie-mongodb-spark",
+        },
         {
           title: "SBI Audit",
           tag: "web · sécurité",
@@ -280,6 +298,8 @@ export const dict = {
         { name: "Travailler avec les ordinateurs et les appareils — LinkedIn Learning", date: "Juil 2024", org: "LI", image: "/certs/computers-devices-linkedin.png", pdf: "/certs/computers-devices-linkedin.pdf" },
         { name: "Introduction à la Cybersécurité — Cisco Networking Academy", date: "Juil 2024", org: "CISCO", image: "/certs/cybersecurity-cisco.png", pdf: "/certs/cybersecurity-cisco.pdf" },
       ],
+      credlyText: "Voir tous les badges numériques vérifiés sur Credly",
+      credlyUrl: "https://www.credly.com/users/imane-zouine",
     },
     contact: {
       label: "liaison // contact",
