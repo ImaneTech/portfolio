@@ -73,9 +73,9 @@ export default function Certifications() {
   }, [selectedCert]);
 
   return (
-    <section className="max-w-6xl mx-auto px-6 py-16 border-t border-border overflow-visible">
+    <section className="max-w-4xl mx-auto px-6 py-16 border-t border-border">
       <ScanReveal color="amber">
-        <div className="max-w-4xl mx-auto mb-2 flex items-center justify-between">
+        <div className="mb-2 flex items-center justify-between">
           <SectionLabel>{t.label}</SectionLabel>
           <span className="text-xs font-mono text-muted hidden sm:inline-block">
             {lang === "fr" ? "Cliquez sur un certificat pour l'agrandir" : "Click any certificate to expand"}
@@ -121,7 +121,7 @@ export default function Certifications() {
         </div>
 
         {/* Dedicated Badges Section with same marquee animation */}
-        <div className="max-w-4xl mx-auto mt-12 mb-3 flex items-center justify-between">
+        <div className="mt-12 mb-3 flex items-center justify-between">
           <SectionLabel>{badgesData.label}</SectionLabel>
           <a
             href={badgesData.credlyUrl}
