@@ -1,7 +1,8 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { X, ExternalLink, ZoomIn } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 import SectionLabel from "./SectionLabel";
@@ -12,9 +13,9 @@ function CertBadge({ image, name, org }: { image: string | null; name: string; o
   const [imgError, setImgError] = useState(false);
 
   return (
-    <span className="cert-badge group-hover:scale-105 transition-transform duration-300" aria-hidden="true">
+    <span className="cert-badge relative group" aria-hidden="true">
       {image && !imgError ? (
-        <span className="cert-badge__img-wrap">
+        <span className="cert-badge__img-wrap relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={image}
@@ -23,6 +24,9 @@ function CertBadge({ image, name, org }: { image: string | null; name: string; o
             loading="lazy"
             onError={() => setImgError(true)}
           />
+          <span className="absolute bottom-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-black/70 text-cyan text-[10px] p-0.5 rounded pointer-events-none flex items-center gap-0.5 font-mono">
+            <ZoomIn size={12} />
+          </span>
         </span>
       ) : (
         org
@@ -35,19 +39,41 @@ export default function Certifications() {
   const { lang } = useApp();
   const t = dict[lang].certifications;
   const reduceMotion = useReducedMotion();
-  type CertItem = (typeof t.items)[number];
+  type CertItem = (typeof t.items)[number] & { pdf?: string };
   const items: CertItem[] = reduceMotion ? [...t.items] : [...t.items, ...t.items];
+
+  // Selected certificate for high-res modal preview
+  const [selectedCert, setSelectedCert] = useState<CertItem | null>(null);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+    if (selectedCert) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [selectedCert]);
 
   return (
     <section className="max-w-4xl mx-auto px-6 py-20 border-t border-border">
       <ScanReveal color="amber">
-        <SectionLabel>{t.label}</SectionLabel>
+        <div className="flex items-center justify-between mb-2">
+          <SectionLabel>{t.label}</SectionLabel>
+          <span className="text-xs font-mono text-muted hidden sm:inline-block">
+            {lang === "fr" ? "Cliquez sur un certificat pour l'agrandir" : "Click any certificate to expand"}
+          </span>
+        </div>
         <div className={`cert-marquee ${reduceMotion ? "cert-marquee--static" : ""}`} aria-label="Certifications">
           <div className="cert-track">
             {items.map((c, i) => {
               const isDuplicate = i >= t.items.length;
-              // pdf field exists on the item (added to content.ts)
-              const pdfPath = (c as CertItem & { pdf?: string }).pdf ?? null;
+              const pdfPath = c.pdf ?? null;
 
               const chipContent = (
                 <>
@@ -59,38 +85,106 @@ export default function Certifications() {
                 </>
               );
 
-              const sharedProps = {
-                className: "cert-chip group",
-                ...(isDuplicate ? { "aria-hidden": true as const, tabIndex: -1 } : {}),
-                onTouchStart: (e: React.TouchEvent<HTMLElement>) => {
-                  const track = e.currentTarget.closest('.cert-track');
-                  if (track instanceof HTMLElement) track.style.animationPlayState = 'paused';
-                },
-                onTouchEnd: (e: React.TouchEvent<HTMLElement>) => {
-                  const track = e.currentTarget.closest('.cert-track');
-                  if (track instanceof HTMLElement && !reduceMotion) track.style.animationPlayState = 'running';
-                },
-              };
-
-              return pdfPath ? (
-                <a
+              return (
+                <button
+                  type="button"
                   key={`${c.name}-${i}`}
-                  {...sharedProps}
-                  href={pdfPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  className="cert-chip group text-left border-0 bg-transparent p-0"
+                  {...(isDuplicate ? { "aria-hidden": true as const, tabIndex: -1 } : {})}
+                  onClick={() => setSelectedCert(c)}
+                  onTouchStart={(e) => {
+                    const track = e.currentTarget.closest('.cert-track');
+                    if (track instanceof HTMLElement) track.style.animationPlayState = 'paused';
+                  }}
+                  onTouchEnd={(e) => {
+                    const track = e.currentTarget.closest('.cert-track');
+                    if (track instanceof HTMLElement && !reduceMotion) track.style.animationPlayState = 'running';
+                  }}
                 >
                   {chipContent}
-                </a>
-              ) : (
-                <div key={`${c.name}-${i}`} {...sharedProps}>
-                  {chipContent}
-                </div>
+                </button>
               );
             })}
           </div>
         </div>
       </ScanReveal>
+
+      {/* High-Resolution Modal Zoom Viewer */}
+      {selectedCert && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+          onClick={() => setSelectedCert(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full max-h-[92vh] flex flex-col bg-panel border border-cyan/40 rounded-lg shadow-2xl p-4 sm:p-6 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-border">
+              <div>
+                <h3 className="font-mono text-base sm:text-lg font-bold text-ink">
+                  {selectedCert.name}
+                </h3>
+                <p className="font-mono text-xs sm:text-sm text-cyan mt-0.5">
+                  {selectedCert.org} — {selectedCert.date}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {selectedCert.pdf && (
+                  <a
+                    href={selectedCert.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border border-cyan/40 hover:border-cyan text-cyan rounded bg-cyan/10 hover:bg-cyan/20 transition-colors"
+                  >
+                    <ExternalLink size={13} />
+                    <span>PDF</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  className="p-1.5 text-muted hover:text-ink hover:bg-white/10 rounded transition-colors"
+                  aria-label="Close preview"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Image Body with Large Clear Display */}
+            <div className="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4 bg-black/40 rounded-md my-4">
+              {selectedCert.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.name}
+                  className="max-h-[68vh] w-auto max-w-full object-contain rounded shadow-lg"
+                />
+              ) : (
+                <div className="text-center py-16 font-mono text-muted">
+                  <p>{selectedCert.name}</p>
+                  <p className="text-xs mt-2">{selectedCert.org}</p>
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-between text-xs font-mono text-muted pt-2 border-t border-border">
+              <span>{lang === "fr" ? "Aperçu certifié" : "Verified credential"}</span>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                className="hover:text-ink underline"
+              >
+                {lang === "fr" ? "Fermer [Échap]" : "Close [Esc]"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

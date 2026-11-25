@@ -1,76 +1,73 @@
-# Imane Zouine — Portfolio
+# Imane Zouine — Cybersecurity Engineering Portfolio
 
-Next.js 14 + Tailwind CSS + Framer Motion. Mission-control / telemetry
-concept: an orbit ring, a twinkling starfield behind the hero, and
-monospace labels styled like console readouts — cybersecurity framed as
-tracking a trajectory rather than generic sci-fi decoration.
+A mission-control & telemetry-inspired personal portfolio showcasing cybersecurity engineering, web security, and full-stack development projects.
 
-Includes dark mode ("deep space", default) and light mode ("daylight
-observatory"), a full English/French toggle, and a CV download link in
-both the nav and the contact section.
+🌐 **Live Demo:** [portfolio.zouine-imane.workers.dev](https://portfolio.zouine-imane.workers.dev/)
 
-## Run locally
+---
 
+## ⚡ Highlights
+
+- **Aesthetic:** Mission-control HUD interface with an orbit ring, canvas starfield, scanner animations, and telemetry-styled monospace readouts.
+- **Dual Theme:** Instant toggle between *"Deep Space"* (Dark) and *"Daylight Observatory"* (Light) with zero flash on load.
+- **Bilingual (i18n):** Real-time English & French language switching.
+- **Credentials & Artifacts:** Interactive certificate gallery with high-resolution inspection modals and direct PDF downloads.
+- **Performance:** 100% static export with sub-second page loads and optimized asset delivery.
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) (Static Export / App Router)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) & HTML5 Canvas
+- **Icons:** [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
+- **Deployment:** [Cloudflare Workers](https://workers.cloudflare.com/) via [Wrangler](https://developers.cloudflare.com/workers/wrangler/)
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- **Node.js** >= 22 (see `.nvmrc`)
+- **npm** or preferred package manager
+
+### 2. Installation
 ```bash
+git clone https://github.com/imaneTech/portfolio.git
+cd portfolio
 npm install
+```
+
+### 3. Run Locally
+```bash
 npm run dev
 ```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Open http://localhost:3000.
+---
 
-## Deploy
+## 📦 Build & Deployment
 
-Push this to a GitHub repo, then connect it to Cloudflare Pages with:
-- Build command: `npm run build`
-- Build output directory: `out`
-- Environment variable: `NODE_VERSION=22`
+```bash
+# Generate static production build in ./out
+npm run build
 
-Every push to `main` redeploys automatically.
-
-## Structure
-
-```
-app/
-  layout.tsx        fonts, metadata, no-flash theme init script
-  page.tsx           assembles all sections
-  globals.css        theme tokens (CSS vars), starfield/caret styles
-lib/
-  content.ts          all EN/FR text lives here — one dictionary
-  app-context.tsx      theme + language state (React context, localStorage)
-components/
-  Nav.tsx              theme toggle, language toggle, CV download
-  Hero.tsx              starfield + orbit ring + boot-sequence animation
-  SectionLabel.tsx      the small orbit-dot marker used before each section
-  About.tsx, Experience.tsx, Projects.tsx, Skills.tsx,
-  Certifications.tsx, Contact.tsx, Footer.tsx
-public/
-  CV_ZOUINE_Imane.pdf   served at /CV_ZOUINE_Imane.pdf — swap in a new
-                         version any time by replacing this file
+# Deploy to Cloudflare Workers
+npx wrangler deploy
 ```
 
-## Editing content
+---
 
-Everything — English and French — lives in `lib/content.ts` as one
-dictionary keyed by section. Find the section, edit both language
-entries, save. No CMS, no database, no need to touch component files
-for text changes.
+## 📂 Key Architecture
 
-To update your CV: replace `public/CV_ZOUINE_Imane.pdf` with a new file
-of the same name (or update the filename in `components/Nav.tsx` and
-`components/Contact.tsx` if you rename it).
+- `lib/content.ts` — Centralized dictionary for all text (English & French).
+- `lib/app-context.tsx` — Global theme & language state management.
+- `components/` — Modular HUD & UI components (Hero, Experience, Projects, Certifications).
+- `public/certs/` — Verified certificate assets & credentials.
 
-## Design tokens
+---
 
-| Token | Dark (deep space) | Light (daylight observatory) |
-|---|---|---|
-| Background | `#05070D` | `#F6F7FB` |
-| Panel | `#0B0F1A` | `#FFFFFF` |
-| Border | `#1B2333` | `#DCE1EA` |
-| Text | `#EAF0FB` | `#12151C` |
-| Muted text | `#7E8AA3` | `#5B6472` |
-| Accent (amber) | `#E8A33D` | `#B06C14` |
+## 📄 License
 
-Defined as CSS variables in `app/globals.css`, referenced by Tailwind in
-`tailwind.config.ts` — this is what makes the theme toggle instant with
-no flash of the wrong theme on load.
-
+This project is open-source and available under the [MIT License](LICENSE).

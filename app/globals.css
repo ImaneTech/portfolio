@@ -227,15 +227,15 @@ body {
   overflow-y: visible;
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  /* Extra vertical padding so the 2× badge has room to expand without clipping */
-  padding-block: 4rem;
+  /* Extra vertical padding so the scaled badge has room without clipping */
+  padding-block: 5.5rem;
   margin-block: -4rem;
 }
 .cert-track {
   display: flex;
   width: max-content;
-  gap: 2.75rem;
-  animation: cert-scroll 34s linear infinite;
+  gap: 3.5rem;
+  animation: cert-scroll 38s linear infinite;
   overflow: visible;
 }
 .cert-marquee:hover .cert-track,
@@ -250,7 +250,7 @@ body {
   animation: none;
   flex-wrap: wrap;
   width: 100%;
-  row-gap: 1.25rem;
+  row-gap: 1.5rem;
 }
 @keyframes cert-scroll {
   from { transform: translateX(0); }
@@ -259,65 +259,60 @@ body {
 .cert-chip {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   flex-shrink: 0;
-  transition: transform 0.3s ease, z-index 0s;
+  transition: transform 0.3s ease;
   text-decoration: none;
   color: inherit;
-  cursor: default;
+  cursor: pointer;
+  position: relative;
 }
 
 .cert-chip:hover,
-.cert-chip:hover,
 a.cert-chip:hover {
-  transform: scale(1.06);
-  z-index: 10;
+  z-index: 30;
 }
 
 .cert-chip:hover .cert-badge {
-  box-shadow: 0 0 20px rgb(var(--cyan) / 0.4);
+  box-shadow: 0 0 24px rgb(var(--cyan) / 0.5);
 }
 
-/* On hover, scale the badge box up to ~2× so the certificate is readable.
-   transform-origin bottom-left keeps it anchored near the chip title.
-   z-index ensures it overlaps adjacent chips; overflow: visible on the
-   track lets it escape its container. */
+/* On hover, scale the badge up clearly so text is readable */
 .cert-badge {
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.3s ease;
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease;
 }
 .cert-chip:hover .cert-badge,
 a.cert-chip:hover .cert-badge {
-  transform: scale(2);
-  box-shadow: 0 0 32px rgb(var(--cyan) / 0.55);
-  z-index: 20;
+  transform: scale(2.2);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.7), 0 0 35px rgb(var(--cyan) / 0.6);
+  z-index: 40;
 }
 .cert-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 144px;
-  height: 100px;
+  width: 190px;
+  height: 130px;
   flex-shrink: 0;
-  background: rgb(var(--panel) / 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgb(var(--cyan) / 0.55);
+  background: rgb(var(--panel) / 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(var(--cyan) / 0.65);
   clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-  box-shadow: 0 0 14px rgb(var(--cyan) / 0.18);
+  box-shadow: 0 0 18px rgb(var(--cyan) / 0.22);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: rgb(var(--cyan));
   text-transform: uppercase;
   text-align: center;
   line-height: 1.2;
-  padding: 4px;
+  padding: 5px;
 }
-/* Inner wrapper for images — 4px padding, dark rounded inner so white
-   certificates look clean against the dark box */
+/* Inner wrapper for images */
 .cert-badge__img-wrap {
   display: flex;
   align-items: center;
@@ -326,18 +321,32 @@ a.cert-chip:hover .cert-badge {
   height: 100%;
   padding: 4px;
   border-radius: 4px;
-  background: rgb(var(--panel) / 0.85);
+  background: rgb(var(--panel) / 0.95);
 }
 .cert-badge__img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-/* Scale badge down on small screens */
+/* Scale badge down gracefully on small screens */
+@media (max-width: 640px) {
+  .cert-badge {
+    width: 150px;
+    height: 105px;
+  }
+  .cert-chip:hover .cert-badge,
+  a.cert-chip:hover .cert-badge {
+    transform: scale(1.6);
+  }
+}
 @media (max-width: 480px) {
   .cert-badge {
-    width: 112px;
-    height: 78px;
+    width: 130px;
+    height: 90px;
+  }
+  .cert-chip:hover .cert-badge,
+  a.cert-chip:hover .cert-badge {
+    transform: scale(1.4);
   }
 }
 [data-theme="light"] .cert-badge {
@@ -347,10 +356,10 @@ a.cert-chip:hover .cert-badge {
 }
 [data-theme="light"] .cert-chip:hover .cert-badge,
 [data-theme="light"] a.cert-chip:hover .cert-badge {
-  box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 8px 24px rgba(14,116,144,0.2);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 12px 30px rgba(14,116,144,0.3);
 }
 [data-theme="light"] .cert-badge__img-wrap {
-  background: rgb(255 255 255 / 0.95);
+  background: rgb(255 255 255 / 0.98);
 }
 .cert-chip-text {
   display: flex;
@@ -358,14 +367,15 @@ a.cert-chip:hover .cert-badge {
   white-space: nowrap;
 }
 .cert-chip-name {
-  font-size: 0.9rem;
-  color: rgb(var(--ink) / 0.9);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgb(var(--ink) / 0.95);
 }
 .cert-chip-date {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: rgb(var(--muted));
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 .cert-marquee--static .cert-chip-text {
   white-space: normal;
