@@ -14,8 +14,8 @@ export default function Education() {
       <ScanReveal color="amber">
         <SectionLabel>{t.label}</SectionLabel>
         <div className="space-y-6">
-          {t.items.map((edu) => (
-            <div key={edu.school} className="relative pl-6">
+          {t.items.map((edu, idx) => (
+            <div key={`${edu.school}-${idx}`} className="relative pl-6">
               <motion.span
                 aria-hidden="true"
                 className="absolute left-0 top-0 bottom-0 w-px bg-[rgb(var(--border))]"
