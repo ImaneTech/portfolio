@@ -46,9 +46,13 @@ interface CertItem {
 export default function Certifications() {
   const { lang } = useApp();
   const t = dict[lang].certifications;
+  const badgesData = dict[lang].badges;
   const reduceMotion = useReducedMotion();
   const rawItems = t.items as unknown as CertItem[];
   const items: CertItem[] = reduceMotion ? [...rawItems] : [...rawItems, ...rawItems];
+
+  const rawBadges = badgesData.items as unknown as Array<{ name: string; org: string; date: string; image: string; url: string }>;
+  const badgeItems = reduceMotion ? [...rawBadges] : [...rawBadges, ...rawBadges];
 
   // Selected certificate for high-res modal preview
   const [selectedCert, setSelectedCert] = useState<CertItem | null>(null);
@@ -69,9 +73,9 @@ export default function Certifications() {
   }, [selectedCert]);
 
   return (
-    <section className="max-w-6xl mx-auto px-6 py-28 border-t border-border overflow-visible">
+    <section className="max-w-6xl mx-auto px-6 py-16 border-t border-border overflow-visible">
       <ScanReveal color="amber">
-        <div className="max-w-4xl mx-auto mb-4 flex items-center justify-between">
+        <div className="max-w-4xl mx-auto mb-2 flex items-center justify-between">
           <SectionLabel>{t.label}</SectionLabel>
           <span className="text-xs font-mono text-muted hidden sm:inline-block">
             {lang === "fr" ? "Cliquez sur un certificat pour l'agrandir" : "Click any certificate to expand"}
@@ -116,30 +120,45 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Credly Verified Digital Badges Link / Banner */}
-        <div className="max-w-4xl mx-auto mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="p-2 rounded bg-cyan/10 text-cyan border border-cyan/30">
-              <Award size={18} />
-            </span>
-            <div className="text-left">
-              <p className="font-mono text-sm font-medium text-ink">
-                Credly Digital Badges & Credentials
-              </p>
-              <p className="font-mono text-xs text-muted">
-                {t.credlyText}
-              </p>
-            </div>
-          </div>
+        {/* Dedicated Badges Section with same marquee animation */}
+        <div className="max-w-4xl mx-auto mt-12 mb-3 flex items-center justify-between">
+          <SectionLabel>{badgesData.label}</SectionLabel>
           <a
-            href={t.credlyUrl}
+            href={badgesData.credlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 font-mono text-xs text-cyan border border-cyan/40 hover:border-cyan bg-cyan/5 hover:bg-cyan/15 rounded transition-all duration-200 shrink-0 w-fit"
+            className="flex items-center gap-1.5 text-xs font-mono text-cyan hover:underline"
           >
-            <span>{lang === "fr" ? "Consulter sur Credly" : "View on Credly"}</span>
-            <ExternalLink size={13} />
+            <Award size={14} />
+            <span>{badgesData.viewCredly}</span>
+            <ExternalLink size={12} />
           </a>
+        </div>
+        <div className={`cert-marquee ${reduceMotion ? "cert-marquee--static" : ""}`} aria-label="Badges">
+          <div className="badge-track">
+            {badgeItems.map((b, i) => {
+              const isDuplicate = i >= badgesData.items.length;
+              return (
+                <a
+                  key={`${b.name}-${i}`}
+                  href={b.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="badge-chip group"
+                  {...(isDuplicate ? { "aria-hidden": true as const, tabIndex: -1 } : {})}
+                >
+                  <span className="badge-icon-box">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={b.image} alt={b.name} className="badge-icon-img" loading="lazy" />
+                  </span>
+                  <span className="cert-chip-text">
+                    <span className="cert-chip-name">{b.name}</span>
+                    <span className="cert-chip-date">{b.org} · {b.date}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </ScanReveal>
 

@@ -189,7 +189,44 @@ body {
   );
 }
 
-/* Reusable corner-bracket reticle around a `relative` content block */
+.badge-chip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: rgb(var(--panel) / 0.7);
+  border: 1px solid rgb(var(--cyan) / 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+.badge-chip:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgb(var(--cyan));
+  box-shadow: 0 0 20px rgb(var(--cyan) / 0.35);
+}
+.badge-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.badge-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .hud-corners {
   position: absolute;
   inset: 0;
@@ -220,24 +257,35 @@ body {
     repeating-linear-gradient(to top, rgb(var(--cyan) / 0.45) 0 1px, transparent 1px 34px);
 }
 
-/* Certifications — continuous marquee ticker with placeholder logo badges */
+/* Certifications & Badges — continuous marquee tickers */
 .cert-marquee {
   position: relative;
   overflow: hidden;
   overflow-y: visible;
   -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  /* Extra generous vertical padding so hover zoom badges never clip or feel crowded */
-  padding-block: 7rem;
-  margin-block: -5rem;
+  padding-block: 2.5rem;
+  margin-block: -1rem;
 }
 .cert-track {
   display: flex;
   width: max-content;
-  gap: 4.5rem;
+  gap: 3.5rem;
   animation: cert-scroll 42s linear infinite;
   overflow: visible;
   align-items: center;
+}
+.badge-track {
+  display: flex;
+  width: max-content;
+  gap: 2.75rem;
+  animation: cert-scroll 34s linear infinite;
+  overflow: visible;
+  align-items: center;
+}
+.cert-marquee:hover .badge-track,
+.cert-marquee:focus-within .badge-track {
+  animation-play-state: paused;
 }
 .cert-marquee:hover .cert-track,
 .cert-marquee:focus-within .cert-track {

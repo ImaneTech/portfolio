@@ -145,6 +145,19 @@ export const dict = {
       credlyText: "View all verified digital badges on Credly",
       credlyUrl: "https://www.credly.com/users/imane-zouine",
     },
+    badges: {
+      label: "credentials // verified digital badges",
+      viewCredly: "View profile on Credly",
+      credlyUrl: "https://www.credly.com/users/imane-zouine",
+      items: [
+        { name: "AWS Academy Graduate — Cloud Foundations", org: "Amazon Web Services", date: "Nov 2026", image: "/badges/badge-aws-cloud-foundations.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "AWS Academy Graduate — Engineering Operations Technicians", org: "Amazon Web Services", date: "Sep 2026", image: "/badges/badge-aws-eng-ops.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "AWS Academy Graduate — Microservices and CI/CD Pipeline", org: "Amazon Web Services", date: "Apr 2026", image: "/badges/badge-aws-microservices.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "Cybersecurity Fundamentals", org: "IBM SkillsBuild", date: "Feb 2026", image: "/badges/badge-cybersecurity-ibm.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "Introduction to Cybersecurity", org: "Cisco Networking Academy", date: "Jul 2024", image: "/badges/badge-cisco-intro-cyber.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "ISC2 Candidate", org: "ISC2", date: "Expires Jan 2027", image: "/badges/badge-isc2-candidate.png", url: "https://www.credly.com/users/imane-zouine" },
+      ],
+    },
     contact: {
       label: "uplink // contact",
       p1: "I'm looking for a PFE internship starting in 2027. If a cybersecurity or full-stack role at your organization could use someone who's equally comfortable writing the code and trying to break it, I'd like to hear from you.",
@@ -300,6 +313,19 @@ export const dict = {
       ],
       credlyText: "Voir tous les badges numériques vérifiés sur Credly",
       credlyUrl: "https://www.credly.com/users/imane-zouine",
+    },
+    badges: {
+      label: "accréditations // badges numériques vérifiés",
+      viewCredly: "Voir le profil sur Credly",
+      credlyUrl: "https://www.credly.com/users/imane-zouine",
+      items: [
+        { name: "AWS Academy Graduate — Cloud Foundations", org: "Amazon Web Services", date: "Nov 2026", image: "/badges/badge-aws-cloud-foundations.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "AWS Academy Graduate — Engineering Operations Technicians", org: "Amazon Web Services", date: "Sep 2026", image: "/badges/badge-aws-eng-ops.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "AWS Academy Graduate — Microservices and CI/CD Pipeline", org: "Amazon Web Services", date: "Avr 2026", image: "/badges/badge-aws-microservices.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "Cybersecurity Fundamentals", org: "IBM SkillsBuild", date: "Fév 2026", image: "/badges/badge-cybersecurity-ibm.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "Introduction to Cybersecurity", org: "Cisco Networking Academy", date: "Juil 2024", image: "/badges/badge-cisco-intro-cyber.png", url: "https://www.credly.com/users/imane-zouine" },
+        { name: "ISC2 Candidate", org: "ISC2", date: "Expire Jan 2027", image: "/badges/badge-isc2-candidate.png", url: "https://www.credly.com/users/imane-zouine" },
+      ],
     },
     contact: {
       label: "liaison // contact",
