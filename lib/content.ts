@@ -115,6 +115,7 @@ export const dict = {
     certifications: {
       label: "log // certifications",
       items: [
+        { name: "AWS Academy Graduate — Cloud Foundations", date: "Nov 2026", org: "AWS", image: "/certs/aws-academy-cloud-foundations.png", pdf: "/certs/aws-academy-cloud-foundations.pdf" },
         { name: "Ethical Hacker — Cisco Networking Academy", date: "Sep 2026", org: "CISCO", image: "/certs/ethical-hacker-cisco.png", pdf: "/certs/ethical-hacker-cisco.pdf" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", date: "Sep 2026", org: "AWS", image: "/certs/aws-academy-eng-ops.png", pdf: "/certs/aws-academy-eng-ops.pdf" },
         { name: "ISO/IEC 27001:2022 Information Security Associate™ — SkillFront", date: "Oct 2026", org: "SF", image: "/certs/iso27001-skillfront.png", pdf: "/certs/iso27001-skillfront.pdf" },
@@ -260,6 +261,7 @@ export const dict = {
     certifications: {
       label: "journal // certifications",
       items: [
+        { name: "AWS Academy Graduate — Cloud Foundations", date: "Nov 2026", org: "AWS", image: "/certs/aws-academy-cloud-foundations.png", pdf: "/certs/aws-academy-cloud-foundations.pdf" },
         { name: "Ethical Hacker — Cisco Networking Academy", date: "Sep 2026", org: "CISCO", image: "/certs/ethical-hacker-cisco.png", pdf: "/certs/ethical-hacker-cisco.pdf" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", date: "Sep 2026", org: "AWS", image: "/certs/aws-academy-eng-ops.png", pdf: "/certs/aws-academy-eng-ops.pdf" },
         { name: "ISO/IEC 27001:2022 Information Security Associate™ — SkillFront", date: "Oct 2026", org: "SF", image: "/certs/iso27001-skillfront.png", pdf: "/certs/iso27001-skillfront.pdf" },
