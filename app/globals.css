@@ -213,19 +213,18 @@ body {
 .badge-icon-box {
   width: 52px;
   height: 52px;
-  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  padding: 4px;
+  background: transparent;
+  padding: 0;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 .badge-icon-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
 }
 .hud-corners {
   position: absolute;
