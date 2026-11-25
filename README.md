@@ -1,56 +1,60 @@
 # Imane Zouine — Cybersecurity Engineering Portfolio
 
-A mission-control & telemetry-inspired personal portfolio showcasing cybersecurity engineering, web security, and full-stack development projects.
+A mission-control and telemetry-inspired personal portfolio highlighting cybersecurity engineering, web security, and full-stack development projects.
 
-🌐 **Live Demo:** [portfolio.zouine-imane.workers.dev](https://portfolio.zouine-imane.workers.dev/)
-
----
-
-## ⚡ Highlights
-
-- **Aesthetic:** Mission-control HUD interface with an orbit ring, canvas starfield, scanner animations, and telemetry-styled monospace readouts.
-- **Dual Theme:** Instant toggle between *"Deep Space"* (Dark) and *"Daylight Observatory"* (Light) with zero flash on load.
-- **Bilingual (i18n):** Real-time English & French language switching.
-- **Credentials & Artifacts:** Interactive certificate gallery with high-resolution inspection modals and direct PDF downloads.
-- **Performance:** 100% static export with sub-second page loads and optimized asset delivery.
+**Live Deployment:** [portfolio.zouine-imane.workers.dev](https://portfolio.zouine-imane.workers.dev/)
 
 ---
 
-## 🛠 Tech Stack
+## Core Features
 
-- **Framework:** [Next.js](https://nextjs.org/) (Static Export / App Router)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/) & HTML5 Canvas
-- **Icons:** [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
-- **Deployment:** [Cloudflare Workers](https://workers.cloudflare.com/) via [Wrangler](https://developers.cloudflare.com/workers/wrangler/)
+- **Design Concept:** Mission-control HUD interface featuring an orbit ring, canvas starfield, scanner animations, and telemetry-styled monospace readouts.
+- **Theme Support:** Instant switching between Dark (Deep Space) and Light (Daylight Observatory) modes without theme flicker on initial load.
+- **Bilingual Interface:** Real-time English and French language toggle.
+- **Credentials & Artifacts:** Interactive certificate marquee with high-resolution modal inspection and direct PDF credential access.
+- **Static Architecture:** Pre-rendered static export with optimized asset loading.
 
 ---
 
-## 🚀 Quick Start
+## Technical Stack
 
-### 1. Prerequisites
-- **Node.js** >= 22 (see `.nvmrc`)
-- **npm** or preferred package manager
+- **Framework:** Next.js (App Router, Static Export)
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion, HTML5 Canvas
+- **Icons:** Lucide React, React Icons
+- **Deployment & Hosting:** Cloudflare Workers (Static Assets) via Wrangler
 
-### 2. Installation
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js >= 22 (refer to `.nvmrc`)
+- npm, pnpm, or yarn
+
+### Installation & Local Development
+
 ```bash
+# Clone the repository
 git clone https://github.com/imaneTech/portfolio.git
 cd portfolio
-npm install
-```
 
-### 3. Run Locally
-```bash
+# Install dependencies
+npm install
+
+# Start the local development server
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The application will be available at `http://localhost:3000`.
 
 ---
 
-## 📦 Build & Deployment
+## Build & Deployment
 
 ```bash
-# Generate static production build in ./out
+# Generate the static production build (outputs to ./out)
 npm run build
 
 # Deploy to Cloudflare Workers
@@ -59,15 +63,15 @@ npx wrangler deploy
 
 ---
 
-## 📂 Key Architecture
+## Project Structure
 
-- `lib/content.ts` — Centralized dictionary for all text (English & French).
-- `lib/app-context.tsx` — Global theme & language state management.
-- `components/` — Modular HUD & UI components (Hero, Experience, Projects, Certifications).
-- `public/certs/` — Verified certificate assets & credentials.
+- `lib/content.ts` — Centralized copy dictionary for all English and French text.
+- `lib/app-context.tsx` — Global theme and language state provider.
+- `components/` — UI modules (Hero, Experience, Projects, Skills, Certifications).
+- `public/certs/` — Verified certificates, images, and credential documents.
 
 ---
 
-## 📄 License
+## License
 
-This project is open-source and available under the [MIT License](LICENSE).
+This project is open-source under the [MIT License](LICENSE).
