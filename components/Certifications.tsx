@@ -69,9 +69,9 @@ export default function Certifications() {
   }, [selectedCert]);
 
   return (
-    <section className="max-w-4xl mx-auto px-6 py-20 border-t border-border">
+    <section className="max-w-6xl mx-auto px-6 py-28 border-t border-border overflow-visible">
       <ScanReveal color="amber">
-        <div className="flex items-center justify-between mb-2">
+        <div className="max-w-4xl mx-auto mb-4 flex items-center justify-between">
           <SectionLabel>{t.label}</SectionLabel>
           <span className="text-xs font-mono text-muted hidden sm:inline-block">
             {lang === "fr" ? "Cliquez sur un certificat pour l'agrandir" : "Click any certificate to expand"}

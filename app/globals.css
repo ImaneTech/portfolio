@@ -225,18 +225,19 @@ body {
   position: relative;
   overflow: hidden;
   overflow-y: visible;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  /* Extra vertical padding so the scaled badge has room without clipping */
-  padding-block: 5.5rem;
-  margin-block: -4rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  /* Extra generous vertical padding so hover zoom badges never clip or feel crowded */
+  padding-block: 7rem;
+  margin-block: -5rem;
 }
 .cert-track {
   display: flex;
   width: max-content;
-  gap: 3.5rem;
-  animation: cert-scroll 38s linear infinite;
+  gap: 4.5rem;
+  animation: cert-scroll 42s linear infinite;
   overflow: visible;
+  align-items: center;
 }
 .cert-marquee:hover .cert-track,
 .cert-marquee:focus-within .cert-track {
