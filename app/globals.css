@@ -259,10 +259,7 @@ body {
 /* Certifications & Badges — continuous marquee tickers */
 .cert-marquee {
   position: relative;
-  overflow: hidden;
-  overflow-y: visible;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  overflow: visible;
   padding-block: 2.5rem;
   margin-block: -1rem;
 }
@@ -273,6 +270,8 @@ body {
   animation: cert-scroll 42s linear infinite;
   overflow: visible;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 .badge-track {
   display: flex;
@@ -281,6 +280,8 @@ body {
   animation: cert-scroll 34s linear infinite;
   overflow: visible;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 .cert-marquee:hover .badge-track,
 .cert-marquee:focus-within .badge-track {
@@ -289,6 +290,7 @@ body {
 .cert-marquee:hover .cert-track,
 .cert-marquee:focus-within .cert-track {
   animation-play-state: paused;
+  z-index: 40;
 }
 .cert-marquee--static {
   -webkit-mask-image: none;
@@ -314,11 +316,12 @@ body {
   color: inherit;
   cursor: pointer;
   position: relative;
+  z-index: 2;
 }
 
 .cert-chip:hover,
 a.cert-chip:hover {
-  z-index: 30;
+  z-index: 100;
 }
 
 .cert-chip:hover .cert-badge {
@@ -330,12 +333,14 @@ a.cert-chip:hover {
   transform-origin: center center;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s ease;
+  position: relative;
+  z-index: 3;
 }
 .cert-chip:hover .cert-badge,
 a.cert-chip:hover .cert-badge {
-  transform: scale(2.2);
-  box-shadow: 0 10px 40px rgb(0 0 0 / 0.7), 0 0 35px rgb(var(--cyan) / 0.6);
-  z-index: 40;
+  transform: scale(2.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgb(var(--cyan) / 0.7);
+  z-index: 150;
 }
 .cert-badge {
   display: flex;
