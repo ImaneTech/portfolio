@@ -35,12 +35,20 @@ function CertBadge({ image, name, org }: { image: string | null; name: string; o
   );
 }
 
+interface CertItem {
+  name: string;
+  date: string;
+  org: string;
+  image?: string | null;
+  pdf?: string | null;
+}
+
 export default function Certifications() {
   const { lang } = useApp();
   const t = dict[lang].certifications;
   const reduceMotion = useReducedMotion();
-  type CertItem = (typeof t.items)[number] & { pdf?: string };
-  const items: CertItem[] = reduceMotion ? [...t.items] : [...t.items, ...t.items];
+  const rawItems = t.items as unknown as CertItem[];
+  const items: CertItem[] = reduceMotion ? [...rawItems] : [...rawItems, ...rawItems];
 
   // Selected certificate for high-res modal preview
   const [selectedCert, setSelectedCert] = useState<CertItem | null>(null);
@@ -77,7 +85,7 @@ export default function Certifications() {
 
               const chipContent = (
                 <>
-                  <CertBadge image={c.image} name={c.name} org={c.org} />
+                  <CertBadge image={c.image ?? null} name={c.name} org={c.org} />
                   <span className="cert-chip-text">
                     <span className="cert-chip-name">{c.name}</span>
                     <span className="cert-chip-date">{c.date}</span>
