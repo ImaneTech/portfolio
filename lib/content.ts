@@ -113,6 +113,10 @@ export const dict = {
           stack: ["C#", ".NET 8", "Windows Forms", "SQL Server", "GitHub Actions"],
           link: "https://github.com/ImaneTech/gestion-de-stock",
         },
+        {
+          title: "CI/CD Deployment Pipeline",
+          tag: "devops",
+          date: "Apr 2026",
           desc: "Automated CI/CD pipeline with Jenkins, containerized environments with Docker, and continuous GitOps deployment via Argo CD.",
           stack: ["Jenkins", "Docker", "Argo CD"],
           link: null,
@@ -300,6 +304,10 @@ export const dict = {
           stack: ["C#", ".NET 8", "Windows Forms", "SQL Server", "GitHub Actions"],
           link: "https://github.com/ImaneTech/gestion-de-stock",
         },
+        {
+          title: "Pipeline de déploiement CI/CD",
+          tag: "devops",
+          date: "Avr 2026",
           desc: "Pipeline CI/CD automatisée avec Jenkins, conteneurisation des environnements avec Docker, et déploiement continu GitOps via Argo CD.",
           stack: ["Jenkins", "Docker", "Argo CD"],
           link: null,
