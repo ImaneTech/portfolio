@@ -95,7 +95,7 @@ export const dict = {
           date: "2026",
           desc: "Final project for Harvard's CS50 Introduction to Cybersecurity: a video presentation analyzing CVE-2025-32711, the first zero-click prompt injection vulnerability found in Microsoft 365 Copilot.",
           stack: ["LaTeX/Beamer", "LLM security"],
-          link: null,
+          link: "https://github.com/ImaneTech/CS50-Cybersecurity",
         },
         {
           title: "Intrusion Detection System",
@@ -278,7 +278,7 @@ export const dict = {
           date: "2026",
           desc: "Projet final du cours CS50 Introduction to Cybersecurity de Harvard : une présentation vidéo analysant CVE-2025-32711, la première vulnérabilité d'injection de prompt zero-click découverte dans Microsoft 365 Copilot.",
           stack: ["LaTeX/Beamer", "Sécurité LLM"],
-          link: null,
+          link: "https://github.com/ImaneTech/CS50-Cybersecurity",
         },
         {
           title: "Système de détection d'intrusion",
