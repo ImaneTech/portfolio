@@ -186,6 +186,8 @@ export const dict = {
       email: "zn.imane0@gmail.com",
       github: "https://github.com/ImaneTech",
       linkedin: "https://linkedin.com/in/REPLACE_ME",
+      // Replace with your Google Drive share link
+      cvUrl: "https://drive.google.com/REPLACE_WITH_DRIVE_LINK",
       downloadCv: "download CV",
     },
     footer: "built by Imane Zouine",
@@ -377,6 +379,8 @@ export const dict = {
       email: "zn.imane0@gmail.com",
       github: "https://github.com/ImaneTech",
       linkedin: "https://linkedin.com/in/REPLACE_ME",
+      // Replace with your Google Drive share link
+      cvUrl: "https://drive.google.com/REPLACE_WITH_DRIVE_LINK",
       downloadCv: "télécharger le CV",
     },
     footer: "créé par Imane Zouine",

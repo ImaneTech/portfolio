@@ -38,10 +38,10 @@ export default function Contact() {
     {
       label: "Curriculum Vitae",
       value: t.downloadCv,
-      href: "/CV_ZOUINE_Imane.pdf",
+      href: t.cvUrl,
       icon: Download,
       highlight: false,
-      download: true,
+      download: false,
     },
   ];
 
