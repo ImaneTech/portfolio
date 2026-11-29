@@ -27,6 +27,7 @@ export const dict = {
           role: "Stagiaire PFA — Full-stack development & security",
           org: "Société Boudenib Industrie (SBI), Casablanca",
           date: "Jul 2026 — Aug 2026",
+          attestation: "/attestation-sbi.png",
           points: [
             "Designed and built SBI Audit, a QHSE audit management platform, with Laravel and PostgreSQL.",
             "Secured the application through an S-SDLC process and a penetration testing campaign (OWASP, PTES).",
@@ -37,6 +38,7 @@ export const dict = {
           role: "Développeuse Web (Stage)",
           org: "Prozy Digital Solutions SARL — remote",
           date: "Apr 2025 — Jun 2025",
+          attestation: "/attestation-prozy.png",
           points: [
             "Built dynamic interfaces with Next.js and secure back-end APIs with NestJS for a POS SaaS platform.",
             "Integrated order, user, and inventory management modules in an agile team.",
@@ -107,9 +109,9 @@ export const dict = {
         },
         {
           title: "Gestion de Stock",
-          tag: "desktop · team project",
+          tag: "desktop · C#",
           date: "2025",
-          desc: "Windows desktop inventory management app for a small electronics business. Manages products, stock levels, clients, suppliers, sales, purchases, invoices and monthly financial reports. PBKDF2-SHA256 password hashing, role-based access, account lockout, parameterized SQL, and atomic transactions to prevent negative stock. Team of 5.",
+          desc: "Windows desktop inventory management app for a small electronics business. Manages products, stock levels, clients, suppliers, sales, purchases, invoices and monthly financial reports. PBKDF2-SHA256 password hashing, role-based access, account lockout, parameterized SQL, and atomic transactions to prevent negative stock.",
           stack: ["C#", ".NET 8", "Windows Forms", "SQL Server", "GitHub Actions"],
           link: "https://github.com/ImaneTech/gestion-de-stock",
         },
@@ -170,6 +172,7 @@ export const dict = {
       label: "log // certifications",
       items: [
         { name: "AWS Academy Graduate — Cloud Foundations", date: "Nov 2026", org: "AWS", image: "/certs/aws-academy-cloud-foundations.png", pdf: "/certs/aws-academy-cloud-foundations.pdf" },
+        { name: "Trust and Security with Google Cloud — Udacity", date: "Nov 2026", org: "UDACITY", image: "/certs/trust-security-google-cloud-udacity.png", pdf: "/certs/trust-security-google-cloud-udacity.pdf" },
         { name: "Ethical Hacker — Cisco Networking Academy", date: "Sep 2026", org: "CISCO", image: "/certs/ethical-hacker-cisco.png", pdf: "/certs/ethical-hacker-cisco.pdf" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", date: "Sep 2026", org: "AWS", image: "/certs/aws-academy-eng-ops.png", pdf: "/certs/aws-academy-eng-ops.pdf" },
         { name: "ISO/IEC 27001:2022 Information Security Associate™ — SkillFront", date: "Oct 2026", org: "SF", image: "/certs/iso27001-skillfront.png", pdf: "/certs/iso27001-skillfront.pdf" },
@@ -244,6 +247,7 @@ export const dict = {
           role: "Stagiaire PFA — Développement full-stack & sécurité",
           org: "Société Boudenib Industrie (SBI), Casablanca",
           date: "Juil 2026 — Août 2026",
+          attestation: "/attestation-sbi.png",
           points: [
             "Conception et développement de SBI Audit, plateforme de gestion des audits QHSE, avec Laravel et PostgreSQL.",
             "Sécurisation de l'application via une démarche S-SDLC et une campagne de tests d'intrusion (OWASP, PTES).",
@@ -254,6 +258,7 @@ export const dict = {
           role: "Développeuse Web (Stage)",
           org: "Prozy Digital Solutions SARL — à distance",
           date: "Avr 2025 — Juin 2025",
+          attestation: "/attestation-prozy.png",
           points: [
             "Interfaces dynamiques avec Next.js et API back-end sécurisées avec NestJS pour une plateforme SaaS de point de vente.",
             "Intégration de modules de gestion des commandes, utilisateurs et inventaire en équipe agile.",
@@ -324,9 +329,9 @@ export const dict = {
         },
         {
           title: "Gestion de Stock",
-          tag: "desktop · projet d'équipe",
+          tag: "desktop · C#",
           date: "2025",
-          desc: "Application desktop Windows de gestion de stock pour un petit commerce d'électronique. Gère les produits, niveaux de stock, clients, fournisseurs, ventes, achats, factures et rapports financiers mensuels. Hachage PBKDF2-SHA256, contrôle d'accès par rôles, verrouillage de compte, requêtes SQL paramétrées et transactions atomiques. Projet d'équipe de 5 étudiants.",
+          desc: "Application desktop Windows de gestion de stock pour un petit commerce d'électronique. Gère les produits, niveaux de stock, clients, fournisseurs, ventes, achats, factures et rapports financiers mensuels. Hachage PBKDF2-SHA256, contrôle d'accès par rôles, verrouillage de compte, requêtes SQL paramétrées et transactions atomiques.",
           stack: ["C#", ".NET 8", "Windows Forms", "SQL Server", "GitHub Actions"],
           link: "https://github.com/ImaneTech/gestion-de-stock",
         },
@@ -387,6 +392,7 @@ export const dict = {
       label: "journal // certifications",
       items: [
         { name: "AWS Academy Graduate — Cloud Foundations", date: "Nov 2026", org: "AWS", image: "/certs/aws-academy-cloud-foundations.png", pdf: "/certs/aws-academy-cloud-foundations.pdf" },
+        { name: "Trust and Security with Google Cloud — Udacity", date: "Nov 2026", org: "UDACITY", image: "/certs/trust-security-google-cloud-udacity.png", pdf: "/certs/trust-security-google-cloud-udacity.pdf" },
         { name: "Ethical Hacker — Cisco Networking Academy", date: "Sep 2026", org: "CISCO", image: "/certs/ethical-hacker-cisco.png", pdf: "/certs/ethical-hacker-cisco.pdf" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", date: "Sep 2026", org: "AWS", image: "/certs/aws-academy-eng-ops.png", pdf: "/certs/aws-academy-eng-ops.pdf" },
         { name: "ISO/IEC 27001:2022 Information Security Associate™ — SkillFront", date: "Oct 2026", org: "SF", image: "/certs/iso27001-skillfront.png", pdf: "/certs/iso27001-skillfront.pdf" },
