@@ -55,19 +55,21 @@ export default function Experience() {
                   <h3 className="text-ink font-semibold">{job.role}</h3>
                   <span className="font-mono text-xs text-muted">{job.date}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 mt-0.5">
-                  <p className="text-amber text-sm">{job.org}</p>
-                  {attestation && (
+                {attestation && (
+                  <div className="mt-2">
                     <button
                       type="button"
                       onClick={() =>
                         setSelected({ src: attestation, title: job.role, subtitle: `${job.org} — ${job.date}` })
                       }
-                      className="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-amber transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 font-mono text-xs text-amber bg-amber/10 hover:bg-amber/20 border border-amber/30 rounded transition-colors"
                     >
                       attestation
                     </button>
-                  )}
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center gap-3 mt-0.5">
+                  <p className="text-amber text-sm">{job.org}</p>
                 </div>
                 <ul className="mt-3 space-y-1.5 text-muted text-sm leading-relaxed">
                   {job.points.map((p, i) => (
