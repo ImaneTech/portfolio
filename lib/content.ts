@@ -207,9 +207,8 @@ export const dict = {
       p1: "I'm looking for a PFE internship starting in 2027. If a cybersecurity or full-stack role at your organization could use someone who's equally comfortable writing the code and trying to break it, I'd like to hear from you.",
       email: "zn.imane0@gmail.com",
       github: "https://github.com/ImaneTech",
-      linkedin: "https://linkedin.com/in/REPLACE_ME",
-      // Replace with your Google Drive share link
-      cvUrl: "https://drive.google.com/REPLACE_WITH_DRIVE_LINK",
+      linkedin: "https://www.linkedin.com/in/imane-zn/",
+      cvUrl: "/cv/cv-imane-zouine-en.pdf",
       downloadCv: "download CV",
     },
     footer: "built by Imane Zouine",
@@ -422,9 +421,8 @@ export const dict = {
       p1: "Je recherche un stage PFE à partir de 2027. Si un poste en cybersécurité ou en full-stack dans votre organisation a besoin de quelqu'un à l'aise aussi bien pour écrire le code que pour essayer de le casser, n'hésitez pas à me contacter.",
       email: "zn.imane0@gmail.com",
       github: "https://github.com/ImaneTech",
-      linkedin: "https://linkedin.com/in/REPLACE_ME",
-      // Replace with your Google Drive share link
-      cvUrl: "https://drive.google.com/REPLACE_WITH_DRIVE_LINK",
+      linkedin: "https://www.linkedin.com/in/imane-zn/",
+      cvUrl: "/cv/cv-imane-zouine-fr.pdf",
       downloadCv: "télécharger le CV",
     },
     footer: "créé par Imane Zouine",

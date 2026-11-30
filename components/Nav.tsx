@@ -77,8 +77,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href={t.contact.cvUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            download
             className="link-glow hidden sm:flex items-center gap-1.5 text-muted hover:text-amber transition-colors"
             aria-label={t.nav.cv}
           >
@@ -136,8 +135,7 @@ export default function Nav() {
             <li>
               <a
                 href={t.contact.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download
                 onClick={handleLinkClick}
                 className="link-glow flex items-center gap-1.5 text-muted hover:text-amber transition-colors"
               >

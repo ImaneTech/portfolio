@@ -41,7 +41,7 @@ export default function Contact() {
       href: t.cvUrl,
       icon: Download,
       highlight: false,
-      download: false,
+      download: true,
     },
   ];
 
