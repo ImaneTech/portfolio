@@ -51,23 +51,23 @@ export default function Experience() {
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   viewport={{ once: true, amount: 0.3 }}
                 />
-                <div className="flex flex-col items-start gap-1">
+                <div className="flex items-start justify-between gap-4">
                   <h3 className="text-ink font-semibold">{job.role}</h3>
-                  <span className="font-mono text-xs text-muted">{job.date}</span>
-                </div>
-                {attestation && (
-                  <div className="mt-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelected({ src: attestation, title: job.role, subtitle: `${job.org} — ${job.date}` })
-                      }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 font-mono text-xs text-amber bg-amber/10 hover:bg-amber/20 border border-amber/30 rounded transition-colors"
-                    >
-                      attestation
-                    </button>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-muted">{job.date}</span>
+                    {attestation && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelected({ src: attestation, title: job.role, subtitle: `${job.org} — ${job.date}` })
+                        }
+                        className="inline-flex items-center gap-1 px-3 py-1.5 font-mono text-xs text-amber bg-amber/10 hover:bg-amber/20 border border-amber/30 rounded transition-colors"
+                      >
+                        attestation
+                      </button>
+                    )}
                   </div>
-                )}
+                </div>
                 <div className="flex flex-wrap items-center gap-3 mt-0.5">
                   <p className="text-amber text-sm">{job.org}</p>
                 </div>
