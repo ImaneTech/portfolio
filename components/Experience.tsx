@@ -51,7 +51,7 @@ export default function Experience() {
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   viewport={{ once: true, amount: 0.3 }}
                 />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <div className="flex flex-col items-start gap-1">
                   <h3 className="text-ink font-semibold">{job.role}</h3>
                   <span className="font-mono text-xs text-muted">{job.date}</span>
                 </div>
