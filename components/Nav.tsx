@@ -5,7 +5,7 @@ import { Moon, Sun, Download, Menu, X } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { dict } from "@/lib/content";
 
-const SECTION_IDS = ["about", "experience", "education", "projects", "skills", "contact"];
+const SECTION_IDS = ["experience", "education", "projects", "skills", "contact"];
 
 export default function Nav() {
   const { theme, toggleTheme, lang, toggleLang } = useApp();
@@ -30,7 +30,6 @@ export default function Nav() {
   }, []);
 
   const links = [
-    { href: "#about", label: t.nav.about },
     { href: "#experience", label: t.nav.experience },
     { href: "#education", label: t.nav.education },
     { href: "#projects", label: t.nav.projects },

@@ -29,7 +29,7 @@ export default function Education() {
                 <h3 className="text-ink font-semibold">{edu.degree}</h3>
                 <span className="font-mono text-xs text-muted">{edu.date}</span>
               </div>
-              <p className="text-amber text-sm mt-0.5">{edu.school}</p>
+              {edu.school && <p className="text-amber text-sm mt-0.5">{edu.school}</p>}
               <p className="text-muted text-sm mt-0.5">{edu.university}</p>
               <p className="font-mono text-xs text-muted mt-1">{edu.year}</p>
             </div>

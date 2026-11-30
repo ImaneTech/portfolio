@@ -1,6 +1,6 @@
 export const dict = {
   en: {
-    nav: { about: "about", experience: "experience", education: "education", projects: "projects", skills: "skills", contact: "contact", cv: "resume" },
+    nav: { experience: "experience", education: "education", projects: "projects", skills: "skills", contact: "contact", cv: "resume" },
     hero: {
       boot: [
         "> identify",
@@ -14,11 +14,6 @@ export const dict = {
         "I build and break web applications — from secure Laravel platforms to the penetration tests that try to take them down. Currently finishing a cycle d'ingénieur in cybersecurity at ENSAJ, El Jadida.",
       viewProjects: "view projects",
       getInTouch: "get in touch",
-    },
-    about: {
-      label: "transmission // about",
-      p1: "I'm a third-year engineering student in Cybersecurity and Digital Trust at ENSAJ (École Nationale des Sciences Appliquées d'El Jadida), Université Chouaib Doukkali. My work sits at the intersection of building things and testing whether they hold up — I write application code, then put on the attacker's hat to see where it breaks.",
-      p2: "Most recently I designed, built, and security-tested SBI Audit, a QHSE audit platform for an industrial company in Casablanca, following a three-wave S-SDLC process from architecture through a full penetration testing campaign. Outside coursework, I've explored zero-click prompt injection in LLM agents, built AI-driven tools for small retail businesses, and I follow Formula 1 closely enough that I've started thinking about race-strategy AI as my next red-teaming target.",
     },
     experience: {
       label: "trajectory // experience",
@@ -65,7 +60,7 @@ export const dict = {
         },
         {
           degree: "Moroccan Baccalaureate in Physical Sciences, French Option (Mention Très Bien)",
-          school: "Lycée d'Excellence",
+          school: "",
           university: "Maroc",
           year: "Baccalauréat",
           date: "2022",
@@ -220,7 +215,7 @@ export const dict = {
     footer: "built by Imane Zouine",
   },
   fr: {
-    nav: { about: "profil", experience: "expérience", education: "formation", projects: "projets", skills: "compétences", contact: "contact", cv: "cv" },
+    nav: { experience: "expérience", education: "formation", projects: "projets", skills: "compétences", contact: "contact", cv: "cv" },
     hero: {
       boot: [
         "> identifier",
@@ -234,11 +229,6 @@ export const dict = {
         "Je construis et je teste des applications web — des plateformes Laravel sécurisées aux tests d'intrusion qui essaient de les faire tomber. Actuellement en cycle d'ingénieur en cybersécurité à l'ENSAJ, El Jadida.",
       viewProjects: "voir les projets",
       getInTouch: "me contacter",
-    },
-    about: {
-      label: "transmission // profil",
-      p1: "Je suis étudiante en 3ème année du cycle d'ingénieur en Cybersécurité et Confiance Numérique à l'ENSAJ (École Nationale des Sciences Appliquées d'El Jadida), Université Chouaib Doukkali. Mon travail se situe à la croisée du développement et des tests de robustesse — j'écris du code applicatif, puis j'endosse le rôle de l'attaquant pour voir où il cède.",
-      p2: "Récemment, j'ai conçu, développé et sécurisé SBI Audit, une plateforme d'audits QHSE pour une entreprise industrielle à Casablanca, suivant une démarche S-SDLC en trois vagues, de l'architecture jusqu'à une campagne complète de tests d'intrusion. En dehors des cours, j'ai exploré l'injection de prompt zero-click dans les agents LLM, construit des outils IA pour les petits commerces, et je suis la Formule 1 d'assez près pour envisager une IA de stratégie de course comme prochaine cible de red-teaming.",
     },
     experience: {
       label: "trajectoire // expérience",
@@ -285,7 +275,7 @@ export const dict = {
         },
         {
           degree: "Baccalauréat Marocain — Filière Sciences Physiques, Option Français (Mention Très Bien)",
-          school: "Lycée",
+          school: "",
           university: "Maroc",
           year: "Baccalauréat",
           date: "2022",
