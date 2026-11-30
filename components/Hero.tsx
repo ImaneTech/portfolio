@@ -152,14 +152,6 @@ export default function Hero() {
             {t.name}
           </h1>
         </motion.div>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 1.3 }}
-          className="mt-4 max-w-prose text-muted leading-relaxed"
-        >
-          {t.tagline}
-        </motion.p>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

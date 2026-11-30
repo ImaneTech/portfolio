@@ -10,8 +10,6 @@ export const dict = {
         "seeking a PFE internship, starting 2027",
       ],
       name: "Imane Zouine",
-      tagline:
-        "I build and break web applications — from secure Laravel platforms to the penetration tests that try to take them down. Currently finishing a cycle d'ingénieur in cybersecurity at ENSAJ, El Jadida.",
       viewProjects: "view projects",
       getInTouch: "get in touch",
     },
@@ -224,8 +222,6 @@ export const dict = {
         "recherche un stage PFE, à partir de 2027",
       ],
       name: "Imane Zouine",
-      tagline:
-        "Je construis et je teste des applications web — des plateformes Laravel sécurisées aux tests d'intrusion qui essaient de les faire tomber. Actuellement en cycle d'ingénieur en cybersécurité à l'ENSAJ, El Jadida.",
       viewProjects: "voir les projets",
       getInTouch: "me contacter",
     },
