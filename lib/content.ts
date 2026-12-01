@@ -192,6 +192,7 @@ export const dict = {
       viewCredly: "View profile on Credly",
       credlyUrl: "https://www.credly.com/users/imane-zouine",
       items: [
+        { name: "Google Cloud Computing Foundations: Cloud Computing Fundamentals", org: "Google Cloud", date: "Dec 2026", image: "/badges/badge-google-cloud-computing-fundamentals.png", url: "https://www.skills.google/public_profiles/71db917c-1f04-4a2a-82ad-db6a79fb2b54/badges/30062296" },
         { name: "AWS Academy Graduate — Cloud Foundations", org: "Amazon Web Services", date: "Nov 2026", image: "/badges/badge-aws-cloud-foundations.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", org: "Amazon Web Services", date: "Sep 2026", image: "/badges/badge-aws-eng-ops.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "AWS Academy Graduate — Microservices and CI/CD Pipeline", org: "Amazon Web Services", date: "Apr 2026", image: "/badges/badge-aws-microservices.png", url: "https://www.credly.com/users/imane-zouine" },
@@ -404,6 +405,7 @@ export const dict = {
       viewCredly: "Voir le profil sur Credly",
       credlyUrl: "https://www.credly.com/users/imane-zouine",
       items: [
+        { name: "Google Cloud Computing Foundations: Cloud Computing Fundamentals", org: "Google Cloud", date: "Déc 2026", image: "/badges/badge-google-cloud-computing-fundamentals.png", url: "https://www.skills.google/public_profiles/71db917c-1f04-4a2a-82ad-db6a79fb2b54/badges/30062296" },
         { name: "AWS Academy Graduate — Cloud Foundations", org: "Amazon Web Services", date: "Nov 2026", image: "/badges/badge-aws-cloud-foundations.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "AWS Academy Graduate — Engineering Operations Technicians", org: "Amazon Web Services", date: "Sep 2026", image: "/badges/badge-aws-eng-ops.png", url: "https://www.credly.com/users/imane-zouine" },
         { name: "AWS Academy Graduate — Microservices and CI/CD Pipeline", org: "Amazon Web Services", date: "Avr 2026", image: "/badges/badge-aws-microservices.png", url: "https://www.credly.com/users/imane-zouine" },
